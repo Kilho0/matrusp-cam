@@ -17,17 +17,17 @@ li {
 /* Lecture colors */
 /* Other */
 html {
-  font-family: Roboto, tahoma, helvetica;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
 }
 
 button {
   border: none;
   background: transparent;
-  color: #0097A7;
+  color: #7F0102;
   text-transform: uppercase;
   font-weight: bold;
-  font-family: Roboto, tahoma, helvetica;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
   padding: 8px 8px;
   box-sizing: border-box;
@@ -38,12 +38,12 @@ button {
 
 button:hover {
   background: #e6e6e6;
-  color: #0097A7;
+  color: #7F0102;
 }
 
 button:active {
   background: #bbb;
-  color: #006974;
+  color: #5c0001;
 }
 
 button:disabled {
@@ -54,16 +54,16 @@ button.emphasis {
   border-radius: 4px;
   border: none;
   color: white;
-  background: #0097A7;
+  background: #7F0102;
   box-shadow: 2px 1px 8px 0px rgba(0, 0, 0, 0.4);
 }
 
 button.emphasis:hover {
-  background: #00aec1;
+  background: #9a1b1c;
 }
 
 button.emphasis:active {
-  background: #18c8db;
+  background: #b8494a;
 }
 
 button.emphasis:disabled {
@@ -76,7 +76,7 @@ button.header-button {
 }
 
 button.header-button:hover {
-  color: #0097A7;
+  color: #7F0102;
   background: transparent;
 }
 
@@ -94,12 +94,12 @@ button.fas, button.fab, button.far {
 }
 
 button.fas:hover, button.fab:hover, button.far:hover {
-  color: #0097A7;
+  color: #7F0102;
   background: transparent;
 }
 
 button.fas:active, button.fab:active, button.far:active {
-  color: #006974;
+  color: #5c0001;
 }
 
 button.fas:disabled, button.fab:disabled, button.far:disabled {
@@ -127,11 +127,11 @@ a {
 }
 
 a:hover {
-  color: #0097A7;
+  color: #7F0102;
 }
 
 a:active {
-  color: #006974;
+  color: #5c0001;
 }
 
 .fas.fa-spinner {
@@ -193,7 +193,7 @@ header #header-content {
   flex-wrap: wrap;
   justify-content: space-around;
   align-items: center;
-  background: linear-gradient(to top, #cc8000 10px, #FFA000 10px, #FFA000 100%);
+  background: linear-gradient(to top, #5c0001 10px, #7F0102 10px, #7F0102 100%);
   padding-bottom: 10px;
   box-shadow: 2px 1px 8px 0px rgba(0, 0, 0, 0.4);
   z-index: 1;
@@ -206,7 +206,7 @@ header #loading-bar {
   left: 0;
   width: 0%;
   height: 10px;
-  background: linear-gradient(to top, #0097A7 50%, #64C6D3 50%, #64C6D3 100%);
+  background: linear-gradient(to top, #76931f 50%, #92b528 50%, #92b528 100%);
   transition: width ease-in-out 0.2s;
   z-index: 2;
 }
@@ -221,7 +221,7 @@ header #loading-bar {
 }
 
 #logo {
-  font-family: tahoma, helvetica;
+  font-family: Impact, "Arial Narrow Bold", sans-serif;
   font-size: 26px;
   font-weight: bold;
   line-height: 40px;
@@ -357,16 +357,16 @@ footer .fb-page {
 }
 
 .column.time .column-header #fit-time-table-button:active {
-  color: #006974;
+  color: #5c0001;
 }
 
 .column.time .column-header #fit-time-table-button.toggled {
-  color: #006974;
+  color: #5c0001;
 }
 
 .column.time .column-header #fit-time-table-button:hover {
   background: transparent;
-  color: #0097A7;
+  color: #7F0102;
 }
 
 .column.time .column-header #fit-time-table-button #fit-time-table-button-arrow {
@@ -554,7 +554,7 @@ footer .fb-page {
   margin: 0;
   top: 100%;
   width: 100%;
-  background: rgba(0, 151, 167, 0.8);
+  background: rgba(127, 1, 2, 0.9);
   z-index: 0;
   backdrop-filter: blur(4px);
   color: white;
@@ -607,7 +607,7 @@ footer .fb-page {
   position: relative;
   width: 100%;
   padding: 0 5px;
-  font-family: Roboto, tahoma, helvetica;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 14px;
   height: 28px;
   border: 1px solid lightgray;
@@ -681,7 +681,7 @@ footer .fb-page {
 }
 
 #search-options-summary .selected-option {
-  color: #0097A7;
+  color: #7F0102;
   font-weight: bold;
 }
 
@@ -1855,7 +1855,7 @@ footer .fb-page {
 
 @media (hover: hover) {
   .plan .plan-tab-close:hover {
-    color: #0097A7;
+    color: #7F0102;
     pointer-events: initial;
   }
 }
@@ -1959,7 +1959,7 @@ footer .fb-page {
 
 #upload-button:hover {
   background-color: #e6e6e6;
-  color: #006974;
+  color: #5c0001;
 }
 
 #upload-button:active {
@@ -2683,17 +2683,17 @@ footer .fb-page {
 }
 
 .dialog button.close-button:hover {
-  color: #0097A7;
+  color: #7F0102;
   background: #e6e6e6;
 }
 
 .dialog button.close-button:active {
-  color: #006974;
+  color: #5c0001;
   background: #bbb;
 }
 
 .dialog button.dialog-button {
-  color: #0097A7;
+  color: #7F0102;
   text-transform: uppercase;
   border: none;
   background: transparent;
@@ -2702,12 +2702,12 @@ footer .fb-page {
 }
 
 .dialog button.dialog-button:hover {
-  color: #0097A7;
+  color: #7F0102;
   background: #e6e6e6;
 }
 
 .dialog button.dialog-button:active {
-  color: #006974;
+  color: #5c0001;
   background: #bbb;
 }
 
@@ -2761,7 +2761,7 @@ footer .fb-page {
   color: darkgray;
   text-transform: uppercase;
   font-weight: bold;
-  font-family: Roboto,tahoma,helvetica;
+  font-family: Arial,Helvetica,sans-serif;
   font-size: 12px;
   margin-top: 8px;
   margin-bottom: 2px;
@@ -2887,7 +2887,7 @@ footer .fb-page {
 
 .context-menu .context-menu-item.color-picker button.color-picker-button.color-picker-random-button:active {
   background: #bbb;
-  color: #006974;
+  color: #5c0001;
 }
 
 @media (pointer: coarse) {
@@ -3093,11 +3093,11 @@ footer .fb-page {
 }
 
 #share-dialog button.fas:hover, #share-dialog button.fab:hover, #share-dialog button.far:hover {
-  color: #0097A7;
+  color: #7F0102;
 }
 
 #share-dialog button.fas:active, #share-dialog button.fab:active, #share-dialog button.far:active {
-  color: #006974;
+  color: #5c0001;
 }
 
 #share-dialog button.fas.fa-facebook:hover, #share-dialog button.fab.fa-facebook:hover, #share-dialog button.far.fa-facebook:hover {

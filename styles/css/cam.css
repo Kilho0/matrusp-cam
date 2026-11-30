@@ -1,0 +1,220 @@
+/* =========================================================
+   Tema do CAM (Centro Acadêmico de Mecânica e Mecatrônica da Poli-USP)
+   Carregado depois de application.css. As cores-base já foram trocadas lá
+   (laranja/azul do MatrUSP -> vermelho do CAM); aqui ficam os ajustes de
+   estrutura: logo, fontes de título, botões arredondados e rodapé.
+   Mesmas cores de portal/static/css/portal.css.
+   ========================================================= */
+:root {
+    --vermelho: #7F0102;
+    --vermelho-escuro: #5c0001;
+    --verde: #92b528;
+    --verde-escuro: #76931f;
+    --cinza: #cccccc;
+    --texto: #222222;
+}
+
+body {
+    color: var(--texto);
+}
+
+/* ---------- Cabeçalho ---------- */
+#logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+#cam-marca {
+    display: block;
+    line-height: 0;
+    flex: 0 0 auto;
+}
+
+#cam-marca img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid white;
+    display: block;
+}
+
+#logo {
+    font-family: Impact, "Arial Narrow Bold", sans-serif;
+    font-weight: normal;
+    font-size: 30px;
+    letter-spacing: 0.5px;
+    height: auto;
+    line-height: 1;
+}
+
+#cam-base {
+    color: white;
+    opacity: 0.85;
+    font-size: 11px;
+    text-decoration: underline;
+    align-self: flex-end;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+#cam-base:hover {
+    color: var(--verde);
+    opacity: 1;
+}
+
+/* Ícones do cabeçalho: no fundo vermelho o destaque é verde */
+header button.header-button:hover,
+header button.fas:hover,
+header button.fab:hover,
+header button.far:hover {
+    color: var(--verde);
+}
+
+header button.fas:active,
+header button.fab:active,
+header button.far:active {
+    color: #c3e070;
+}
+
+/* ---------- Botões ---------- */
+button.emphasis,
+#course-accept-button,
+.plan-placeholder .placeholder-body button:not(.inline-button) {
+    border-radius: 999px;
+    background: var(--verde);
+    color: white;
+    font-weight: bold;
+    padding: 9px 18px;
+    box-shadow: none;
+}
+
+button.emphasis:hover,
+#course-accept-button:hover,
+.plan-placeholder .placeholder-body button:not(.inline-button):hover {
+    background: var(--verde-escuro);
+    color: white;
+}
+
+button.emphasis:active,
+#course-accept-button:active {
+    background: var(--verde-escuro);
+    color: white;
+}
+
+#download-pdf-button,
+#share-calendar button {
+    border-radius: 999px;
+}
+
+.plan-placeholder .placeholder-body button:not(.inline-button) {
+    margin-top: 8px;
+}
+
+/* ---------- Cartões e diálogos ---------- */
+.dialog,
+.context-menu {
+    border-radius: 10px;
+}
+
+#search {
+    border-radius: 10px;
+}
+
+/* ---------- Estado vazio ---------- */
+.plan-placeholder .cam-placeholder-logo {
+    width: 96px;
+    height: 96px;
+    max-width: 30%;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    opacity: 0.9;
+}
+
+.plan-placeholder .placeholder-title {
+    font-family: Impact, "Arial Narrow Bold", sans-serif;
+    font-size: 22px;
+    color: var(--vermelho);
+}
+
+/* ---------- Cabeçalhos dos dias ---------- */
+#time-table .column-header {
+    font-weight: bold;
+}
+
+/* ---------- Rodapé ---------- */
+footer {
+    border-top: 4px solid var(--vermelho);
+    background: #f6f6f6;
+    color: #555;
+    padding: 4px 16px;
+}
+
+footer #footer-links {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 1080px;
+    margin: 12px auto;
+    line-height: 1.5;
+}
+
+footer #footer-links p {
+    margin: 4px 0;
+}
+
+footer a {
+    color: var(--vermelho);
+    font-weight: bold;
+}
+
+footer a:hover {
+    color: var(--verde-escuro);
+}
+
+/* ---------- Celular ---------- */
+@media only screen and (max-width: 720px) {
+    #logo-wrapper {
+        order: 1;
+        flex: 1 1 auto;
+        padding-left: 8px;
+    }
+
+    #icons {
+        order: 2;
+    }
+
+    #logo {
+        font-size: 24px;
+    }
+
+    #cam-marca img {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media only screen and (max-width: 420px) {
+    #cam-base {
+        display: none;
+    }
+
+    /* Logo e ícones cabem numa linha só */
+    #logo-wrapper {
+        flex: 0 1 auto;
+        gap: 6px;
+        padding-left: 6px;
+    }
+
+    #logo {
+        font-size: 21px;
+    }
+
+    header #icons button.fas {
+        padding: 8px 7px;
+    }
+
+    header #icons .header-button-separator {
+        display: none;
+    }
+}

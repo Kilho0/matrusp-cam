@@ -2,36 +2,19 @@
 <html lang="pt_BR">
 <head>
     <meta charset="UTF-8">
-    <!-- If the browser is lower than or equal to IE 9, redirect to the old page.
-        TODO verificar outros navegadores
-        TODO colocar a página correta de redirecionamento (quando for para produção, 
-            criar um link para a página antiga e.g. matrusp/old, matrusp/v1) -->
-    <!--[if lte IE 10 ]>
-        <meta http-equiv="refresh" content="0; url=http://bcc.ime.usp.br/matrusp_v1/" />
-    <![endif]-->
+    <!-- Planejador de grade do CAM (Centro Acadêmico de Mecânica e Mecatrônica da Poli-USP),
+         baseado no MatrUSP. Código-fonte: https://github.com/Kilho0/matrusp-cam (AGPL-3.0).
+         Todos os caminhos são relativos: a página roda em /static/matrusp/ do portal. -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta property="og:title" content="MatrUSP da elite" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://bcc.ime.usp.br/matrusp" />
-    <meta property="og:image" content="https://bcc.ime.usp.br/matrusp/matrusp.jpg" />
-    <meta property="og:site_name" content="MatrUSP da elite" />
-    <meta property="og:description" content="Crie e organize sua grade curricular atualizada de disciplinas da Universidade de São Paulo" />
+    <meta name="description" content="Monte e organize sua grade horária de disciplinas da USP. Planejador do CAM Poli-USP, baseado no MatrUSP." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFA000" />
-    <title>MatrUSP da elite</title>
-    
-    <link rel="icon" type="image/png" href="images/matrusp32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/matrusp16.png">
-    <link rel="icon" type="image/png" sizes="24x24" href="images/matrusp24.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/matrusp32.png">
-    <link rel="icon" type="image/png" sizes="48x48" href="images/matrusp48.png">
-    <link rel="icon" type="image/png" sizes="64x64" href="images/matrusp64.png">
-    <link rel="icon" type="image/png" sizes="128x128" href="images/matrusp128.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="images/matrusp192.png">
-    <link rel="manifest" href="matrusp.webmanifest">
-    <link rel="stylesheet" href="styles/css/roboto.css">
+    <meta name="theme-color" content="#7F0102" />
+    <title>Grade horária · CAM Poli-USP</title>
+
+    <link rel="icon" type="image/png" href="images/cam-favicon.png">
     <link rel="stylesheet" href="styles/css/icons.css">
     <link rel="stylesheet" href="styles/css/application.css">
+    <link rel="stylesheet" href="styles/css/cam.css">
 </head>
 
 <body>
@@ -69,10 +52,9 @@
 			<button type="button" class="close-button" id="share-dialog-close" onclick="ui.closeDialog()">×</button>
 			<label><div>Seu link para compartilhar</div>
 			<div id="share-link-wrapper">
-			<input id="share-link" type="text" onfocus="this.select()" readonly value="https://bcc.ime.usp.br/matrusp/#identifier"/></label><button id="share-clipboard" class="far fa-clone"></button></div>
+			<input id="share-link" type="text" onfocus="this.select()" readonly value=""/></label><button id="share-clipboard" class="far fa-clone"></button></div>
 			<div><button id="share-mail" class="fas fa-envelope"></button><button id="share-facebook" class="fab fa-facebook"></button><button id="share-whatsapp" class="fab fa-whatsapp"></button></div>
 			<div id="share-calendar">
-			<button id="share-gcal"><span class="fas fa-calendar-alt"></span> Enviar para Google Calendar</button><br/>
 			<button id="share-ics"><span class="fas fa-calendar-alt"></span> Exportar para calendário .ics</button><br />
 			<button id="share-download"><span class="fas fa-download"></span> Baixar grade</button>
 			</div>
@@ -80,11 +62,10 @@
 	</div>
 <header id="header">
 <div id="header-content">
-    <div id="logo-wrapper"><span id="logo">MatrUSP da elite</span><span class="beta-tag-wrapper"><span class="beta-tag">São-carlense</span></span></div>
-    <div id='save-controller'>
-	<input id='user-identifier' placeholder='Salve seu plano aqui'> 
-	<button id='save-button' class='header-button'>Salvar</button>
-	<button id='load-button' class='header-button'>Carregar</button>
+    <div id="logo-wrapper">
+        <a id="cam-marca" href="/" title="Voltar ao portal do CAM"><img src="images/cam-logo.jpg" width="44" height="44" alt="Logo do CAM"></a>
+        <span id="logo">Grade horária</span>
+        <a id="cam-base" href="https://github.com/trqt/matrusp" target="_blank" rel="noopener">baseado no MatrUSP</a>
     </div>
     <div id="icons">
     <button class="fas fa-undo header-button" id="undo" title="Desfazer" onclick="state.activePlan.undo();" disabled>
@@ -180,7 +161,7 @@
 			</div>
 			<div id="accordion-window">
 				<div class="plan-placeholder" style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
-					<img src="images/camel-logo-vector.svg" style="max-width: 20%;" alt="Camelo" class="placeholder-icon">
+					<img src="images/cam-logo.jpg" alt="Logo do CAM" class="placeholder-icon cam-placeholder-logo">
 					<div class="placeholder-title">Parece vazio aqui...</div>
 					<div class="placeholder-body">Procure disciplinas na <button class='inline-button' onclick='searchBox.searchBox.focus()'>barra acima</button> ou<br><button onclick='courseBox.open()'>carregue a grade do seu curso</button></div>
 			  </div>
@@ -204,9 +185,13 @@
     </div>
 	<footer>
 		<div id="footer-links">
-			<p>O fork do matrusp está desatualizado. Esse tem nix btw.</p>
-			<a href="https://github.com/trqt/matrusp/">Link do github</a><br/>
-			<p>ඞඞඞඞඞ</p>
+			<p>Planejador de grade do <strong>CAM Poli-USP</strong>, baseado no
+			<a href="https://github.com/trqt/matrusp" target="_blank" rel="noopener">MatrUSP</a>
+			(feito por alunos do BCC-IME-USP, veja os <a href="https://github.com/Kilho0/matrusp-cam/blob/tcc2016/CONTRIBUTORS.md" target="_blank" rel="noopener">contribuidores</a>).
+			Dados das disciplinas vindos do JúpiterWeb pelo MatrUSP, atualizados toda segunda-feira.</p>
+			<p><a href="https://github.com/Kilho0/matrusp-cam" target="_blank" rel="noopener">Código-fonte</a>
+			· Software livre sob a <a href="https://github.com/Kilho0/matrusp-cam/blob/tcc2016/LICENSE" target="_blank" rel="noopener">licença AGPL-3.0</a>
+			· Sua grade fica salva só neste navegador.</p>
 		</div>
 	</footer>
     <script type="text/javascript" src="js/redirect.js"></script>
@@ -217,7 +202,6 @@
     <script type="text/javascript" src="js/libs/tinycolor-min.js" defer></script>
     <script type="text/javascript" src="js/ui.js" defer></script>
     <script type="text/javascript" src="js/search_box.js" defer></script>
-    <script type="text/javascript" src="js/googlecalendar.js" defer></script>
     <script type="text/javascript" src="js/share.js" defer></script>
     <script type="text/javascript" src="js/courses.js" defer></script>
     <script type="text/javascript" src="js/schedule.js" defer></script>
@@ -227,7 +211,6 @@
     <script type="text/javascript" src="js/plan.js" defer></script>
     <script type="text/javascript" src="js/state.js" defer></script>
     <script type="text/javascript" src="js/libs/dexie.min.js"></script>
-    <script type="text/javascript" src="js/save.js" defer></script>
     <script type="text/javascript" src="js/pdf.js" defer></script>
     <script type="text/javascript" src="js/main.js" defer></script> <!-- main script -->
     <script type="text/javascript" src="js/icalendar.js" defer></script>
@@ -235,7 +218,5 @@
     <script type="text/javascript" src="js/libs/jspdf.min.js"></script>
     <script type="text/javascript" src="js/libs/jspdf.plugin.autotable.min.js"></script>
     <script type="text/javascript" src="js/file.js" defer></script>
-    <script type="text/javascript" src="js/contact.js" defer></script>
-	<script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 </html>

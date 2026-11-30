@@ -16,57 +16,56 @@ if(!navigator.onLine) {
   self.setProgress(1);
   self.close();
 }
-var dbPromise = matruspDB.metadata.get('ETag').then(async (etag) => {
-  // Fetch DB from the server. Send ETag to avoid downloading exactly the same DB again.
-  var response = await fetch('../db/db.json', {method: 'GET', headers: {'If-None-Match': etag || ''}});
-  if(!response.ok) {
-    // End worker if server returns 304 not modified
-    if(response.status == 304) {
-      return;
-    }
-    else throw new Error(`Server returned code ${response.status} for DB request`); //Throw error for any unknown error
-  }
+/**
+ * Busca um arquivo do banco em MATRUSP_DB_URL (outro domínio).
+ *
+ * O original mandava o cabeçalho If-None-Match, mas isso exige uma requisição preflight
+ * (OPTIONS) que o GitHub Pages recusa, e o ETag não fica visível por CORS. Por isso o
+ * pedido vai sem cabeçalhos extras e com cache: 'no-cache' (o próprio navegador revalida
+ * com o servidor e reaproveita o que já baixou). A versão é identificada pelo
+ * Last-Modified, que é visível por CORS; se for igual à guardada, nada é reprocessado.
+ *
+ * @returns {Promise<{response: Response, version: string}|null>} null quando não mudou
+ */
+async function fetchDBFile(file, metadataKey) {
+  var savedVersion = await matruspDB.metadata.get(metadataKey);
+  var response = await fetch(MATRUSP_DB_URL + file, {method: 'GET', cache: 'no-cache'});
+  if(!response.ok)
+    throw new Error(`O servidor respondeu ${response.status} ao pedir ${file}`);
 
-  // Update the indexedDB and put new etag when done
+  var version = response.headers.get('Last-Modified') || '';
+  if(version && savedVersion === version)
+    return null;
+  return {response: response, version: version};
+}
+
+var dbPromise = fetchDBFile('db.json', 'versao-db').then(async (result) => {
+  if(!result) return;
+
+  // Atualiza o IndexedDB e guarda a nova versão no fim
   self.addProgress(0.1);
   await Promise.all([matruspDB.trigrams.clear(),matruspDB.lectures.clear()]);
-  await loadLectures (await response.json()); 
-  await matruspDB.metadata.put(response.headers.get("ETag"),"ETag");
+  await loadLectures (await result.response.json());
+  await matruspDB.metadata.put(result.version,"versao-db");
 });
 
-var coursesPromise = matruspDB.metadata.get('ETag-courses').then(async (etag) => {
-  var response = await fetch('../db/cursos.json', {method: 'GET', headers: {'If-None-Match': etag || ''}});
-  if(!response.ok) {
-    // End worker if server returns 304 not modified
-    if(response.status == 304) {
-      return;
-    }
-    else throw new Error(`Server returned code ${response.status} for courses DB request`); //Throw error for any unknown error
-  }
+var coursesPromise = fetchDBFile('cursos.json', 'versao-cursos').then(async (result) => {
+  if(!result) return;
 
-  // Update the indexedDB and put new etag when done
   self.postMessage(0.1);
   await matruspDB.courses.clear();
-  await matruspDB.courses.bulkPut(await response.json()); 
-  await matruspDB.metadata.put(response.headers.get("ETag"),"ETag-courses");
+  await matruspDB.courses.bulkPut(await result.response.json());
+  await matruspDB.metadata.put(result.version,"versao-cursos");
 });
 
-var campiPromise = matruspDB.metadata.get('ETag-campi').then(async (etag) => {
-  var response = await fetch('../db/campi.json', {method: 'GET', headers: {'If-None-Match': etag || ''}});
-  if(!response.ok) {
-    // End worker if server returns 304 not modified
-    if(response.status == 304) {
-      return;
-    }
-    else throw new Error(`Server returned code ${response.status} for campi DB request`); //Throw error for any unknown error
-  }
+var campiPromise = fetchDBFile('campi.json', 'versao-campi').then(async (result) => {
+  if(!result) return;
 
-  // Update the indexedDB and put new etag when done
   self.addProgress(0.1);
   await matruspDB.campi.clear();
-  var campi = await response.json();
-  await matruspDB.campi.bulkPut(Object.values(campi), Object.keys(campi)); 
-  await matruspDB.metadata.put(response.headers.get("ETag"),"ETag-campi");
+  var campi = await result.response.json();
+  await matruspDB.campi.bulkPut(Object.values(campi), Object.keys(campi));
+  await matruspDB.metadata.put(result.version,"versao-campi");
 });
 
 Promise.all([dbPromise,coursesPromise,campiPromise]).then(() => {

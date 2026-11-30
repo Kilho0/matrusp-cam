@@ -217,7 +217,7 @@ PrintBox.prototype.generatePDF = async function() {
   pdf.setFontSize(20);
   pdf.setFontStyle('bold');
   pdf.setTextColor(142);
-  pdf.text("MatrUSP",pdf.internal.pageSize.getWidth() / 2, 0.5, {align: 'center', });
+  pdf.text("Grade horária - CAM Poli-USP",pdf.internal.pageSize.getWidth() / 2, 0.5, {align: 'center', });
  
   pdf.addImage(canvas, 'png', 0.5, 1, pageWidth - 1, (pageWidth - 1) / canvas.width * canvas.height, null, 'NONE');
 

@@ -3,7 +3,7 @@
   margin: 0;
   top: 100%;
   width: 100%;
-  background: fade-out($header-color-tertiary,0.2);
+  background: fade-out($color-primary,0.1);
   z-index: 0;
   backdrop-filter: blur(4px);
   color: white;

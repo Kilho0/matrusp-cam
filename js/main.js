@@ -1,9 +1,5 @@
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('serviceworker.js');
-  navigator.serviceWorker.addEventListener('message', e => {
-    ui.showBanner("Uma atualização está disponível. <a href=''>Atualize a página</a> para aplicar.");
-  });
-}
+// Sem service worker nesta versão: ela é servida como arquivo estático num subcaminho
+// (/static/matrusp/) do portal do CAM, e o cache do serviceworker.js original assumia a raiz.
 
 var dbworker = new Worker("js/dbupdate.js");
 
@@ -14,7 +10,6 @@ var ui = new UI();
 var searchBox = new SearchBox();
 var courseBox = new CourseBox();
 var shareBox = new ShareBox();
-var saveBox = new SaveBox();
 var printBox = new PrintBox();
 
 dbworker.onmessage = e => {
@@ -30,13 +25,17 @@ try{
     state.load(JSON.parse(atob(params.get("data"))));
   }
   else if(params && params.has("id")) {
-    state.loadFromServer(params.get("id"));
+    // Links "?id=" dependiam do salvamento no servidor (php/save.php), que não existe aqui.
+    ui.showBanner("Esta versão não guarda grades no servidor. Peça um link novo ou o arquivo da grade.", 4000);
+    if (localStorage.getItem('state'))
+      state.load(JSON.parse(localStorage.getItem('state')));
+    else state.load();
   }
   else if (localStorage.getItem('state'))
     state.load(JSON.parse(localStorage.getItem('state')));
   else state.load();
   
-  history.replaceState(history.state, "MatrUSP", this.location.pathname);
+  history.replaceState(history.state, document.title, this.location.pathname);
 }
 catch(e) {
   ui.showBanner("Ocorreu um erro e não foi possível carregar sua grade.", 2000);

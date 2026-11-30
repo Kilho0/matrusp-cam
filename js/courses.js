@@ -85,6 +85,12 @@ CourseBox.prototype.open = function() {
     ui.openCourseDialog();
 }
 
+// Ao abrir "carregar a grade do seu curso", já começa na Poli, em Engenharia Mecânica
+// (versão do CAM). O aluno pode trocar normalmente.
+var CAMPUS_PADRAO = 'São Paulo';
+var UNIDADE_PADRAO = 'Escola Politécnica';
+var CURSO_PADRAO = /Habilitação: Engenharia Mecânica/;
+
 /**
  * Populates the course campus dropbox
  */
@@ -98,13 +104,15 @@ CourseBox.prototype.populateCampusSelect = async function() {
 
   this.campusSelect.innerHTML = '';
   this.campusSelect.appendChild(fragment);
+  if (campi.indexOf(CAMPUS_PADRAO) > -1)
+    this.campusSelect.value = CAMPUS_PADRAO;
 }
 
 /**
  * Populates the course units dropbox with units from the selected campus
  */
 CourseBox.prototype.populateUnitSelect = async function(campus) {
-  selectedUnit = this.campusSelect.value;
+  var selectedUnit = this.unitSelect.value || UNIDADE_PADRAO;
 
   var fragment = document.createDocumentFragment();
 
@@ -127,6 +135,7 @@ CourseBox.prototype.populateUnitSelect = async function(campus) {
  * Populates the courses dropbox with courses from the selected unit
  */
 CourseBox.prototype.populateCourseSelect = async function(unit) {
+  var selectedCourse = this.courseSelect.value;
   var fragment = document.createDocumentFragment();
 
   if (unit) {
@@ -147,6 +156,11 @@ CourseBox.prototype.populateCourseSelect = async function(unit) {
 
   this.courseSelect.innerHTML = '';
   this.courseSelect.appendChild(fragment);
+
+  if (!selectedCourse && unit == UNIDADE_PADRAO) {
+    var padrao = [...this.courseSelect.options].find(option => CURSO_PADRAO.test(option.text));
+    if (padrao) this.courseSelect.value = padrao.value;
+  }
 }
 
 /**

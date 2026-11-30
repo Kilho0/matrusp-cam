@@ -1,12 +1,13 @@
-$color-primary: #FFA000;
-$color-accent: #0097A7;
-$color-accent-dark: darken($color-accent, 10%);
+// Tema do CAM Poli-USP: vermelho #7F0102 e verde #92b528 (mesmas cores do portal)
+$color-primary: #7F0102;
+$color-accent: #7F0102;
+$color-accent-dark: #5c0001;
 $textgray: #757575;
 
 /* Header */
 $header-color-primary: $color-primary;
-$header-color-secondary: #64C6D3;
-$header-color-tertiary: $color-accent;
+$header-color-secondary: #92b528;
+$header-color-tertiary: #76931f;
 
 $header-color-background: white;
 

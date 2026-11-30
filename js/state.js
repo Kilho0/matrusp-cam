@@ -60,8 +60,7 @@ State.prototype = {
   set identifier(identifier) {
     this._identifier = identifier;
     if(identifier) {
-      document.title = `${identifier} - MatrUSP`;
-      if(saveBox) saveBox.html.identifier.value = identifier;
+      document.title = `${identifier} - Grade horária CAM`;
     }
   }
 
@@ -153,8 +152,8 @@ State.prototype.downloadFile = function() {
   var element = document.createElement('a');
   element.setAttribute("href", dataString);
   element.style.display = 'none';
-  if (document.getElementById('user-identifier').value) {
-    element.setAttribute('download', document.getElementById('user-identifier').value + '.matrusp');
+  if (this.identifier) {
+    element.setAttribute('download', this.identifier + '.matrusp');
   } else {
     element.setAttribute('download', 'matrusp_' + (new Date).getFullYear() + '.matrusp');
   }
@@ -165,43 +164,6 @@ State.prototype.downloadFile = function() {
 
 State.prototype.addEventListeners = function() {
 };
-
-/**
- * Saves the state on the server as a serialized JSON file.
- *
- * @param {identifier} Identifier The identifier that will point to this state on the server
- */
-State.prototype.saveOnServer = function(identifier) {
-  identifier = identifier || this.identifier;
-
-  if (!identifier || identifier == '') {
-    ui.showBanner('É necessário preencher o nome do identificador', 2000);
-    return false;
-  }
-
-  var stateData = this.toJSON();
-  this.saveOnLocalStorage(stateData);
-
-  fetch(`./php/save.php?identifier=${encodeURIComponent(identifier)}`, {
-    method: 'POST',
-    body: `data=${encodeURIComponent(stateData)}`,
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-    }
-  }).then(response => {
-    if (response.ok) {
-      ui.showBanner(`Identificador "${identifier}" salvo com sucesso`, 2000);
-      fetch(`./data/${identifier}.json`); //Fetch from server to save on cache
-      this.identifier = identifier;
-      return true;
-    }
-    else
-      ui.showBanner('Algum erro ocorreu, salve o identificador novamente', 2000);
-  }).catch(error => {
-    ui.showBanner('Algum erro ocorreu, salve o identificador novamente', 2000);
-    throw error;
-  });
-}
 
 /**
  * Serialize state as a JSON string
@@ -216,35 +178,9 @@ State.prototype.toJSON = function() {
   return JSON.stringify(stateData);
 }
 
-/**
- * Loads the state from the server.
- *
- * @param {identifier} Identifier The identifier to fetch on the server
- */
-State.prototype.loadFromServer = function(identifier) {  
-  if (!identifier) {
-    ui.showBanner('É necessário preencher o nome do identificador', 2000);
-    return;
-  }
-
-  fetch(`data/${identifier.replace(/[^\w]/g, '')}.json`).then(response => {
-    if (response.ok)
-      response.json().then(json => {
-        this.load(json);
-        ui.showBanner(`Identificador "${identifier}" carregado com sucesso`, 2000);
-        this.identifier = identifier;
-      });
-    else
-    if (response.status === 404)
-      ui.showBanner('Identificador não encontrado no servidor', 2000);
-    else
-      ui.showBanner('Não foi possível carregar o identificador. Tente novamente', 2000);
-  }).catch(error => {
-    ui.showBanner('Não foi possível carregar o identificador. Tente novamente', 2000);
-    throw error
-  });
-}
-
+// saveOnServer/loadFromServer foram removidos: dependiam de php/save.php, que não existe
+// quando o app é servido como arquivo estático. A grade fica no localStorage e pode ser
+// baixada como arquivo .matrusp ou compartilhada por link com os dados embutidos (?data=).
 
 State.prototype.saveOnLocalStorage = function(stateData) {
   stateData = stateData || this.toJSON();

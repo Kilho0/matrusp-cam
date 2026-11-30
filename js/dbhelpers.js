@@ -1,3 +1,8 @@
+// Endereço de onde vêm os dados das disciplinas (db.json, cursos.json, campi.json e
+// <código>.json). É o GitHub Pages do MatrUSP original, atualizado toda segunda-feira e
+// servido com Access-Control-Allow-Origin: *. Assim esta cópia não precisa hospedar o db/.
+var MATRUSP_DB_URL = 'https://trqt.github.io/matrusp/db/';
+
 var stopwords_ptBR = [
 "DE",
 "DA",
